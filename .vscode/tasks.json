@@ -1,0 +1,110 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "make: build all",
+      "type": "process",
+      "command": "C:\\Program Files (x86)\\x86_64-16.2.0-release-posix-seh-ucrt-rt_v14-rev1 (1)\\mingw64\\bin\\mingw32-make.exe",
+      "args": [
+        "-j",
+        "-k"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}"
+        ]
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "clear": true
+      },
+      "detail": "一次编译所有子目录中的 .c 并链接成 build\\gomoku.exe（-k 有错误也继续编完其它文件）。"
+    },
+    {
+      "label": "make: compile only",
+      "type": "process",
+      "command": "C:\\Program Files (x86)\\x86_64-16.2.0-release-posix-seh-ucrt-rt_v14-rev1 (1)\\mingw64\\bin\\mingw32-make.exe",
+      "args": [
+        "obj"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}"
+        ]
+      },
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "clear": true
+      },
+      "detail": "只编译不链接，main 还没写时用它检查所有文件能否编过。"
+    },
+    {
+      "label": "make: run",
+      "type": "process",
+      "command": "C:\\Program Files (x86)\\x86_64-16.2.0-release-posix-seh-ucrt-rt_v14-rev1 (1)\\mingw64\\bin\\mingw32-make.exe",
+      "args": [
+        "run"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}"
+        ]
+      },
+      "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "new",
+        "clear": true
+      },
+      "detail": "编译并运行 build\\gomoku.exe，可直接在终端里输入数据。"
+    },
+    {
+      "label": "make: clean",
+      "type": "process",
+      "command": "C:\\Program Files (x86)\\x86_64-16.2.0-release-posix-seh-ucrt-rt_v14-rev1 (1)\\mingw64\\bin\\mingw32-make.exe",
+      "args": [
+        "clean"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "clear": true
+      },
+      "detail": "删除 build\\ 目录。"
+    }
+  ]
+}
