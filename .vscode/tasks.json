@@ -4,7 +4,7 @@
     {
       "label": "make: build all",
       "type": "process",
-      "command": "C:\\Program Files (x86)\\x86_64-16.2.0-release-posix-seh-ucrt-rt_v14-rev1 (1)\\mingw64\\bin\\mingw32-make.exe",
+      "command": "mingw32-make",
       "args": [
         "-j",
         "-k"
@@ -35,7 +35,7 @@
     {
       "label": "make: compile only",
       "type": "process",
-      "command": "C:\\Program Files (x86)\\x86_64-16.2.0-release-posix-seh-ucrt-rt_v14-rev1 (1)\\mingw64\\bin\\mingw32-make.exe",
+      "command": "mingw32-make",
       "args": [
         "obj"
       ],
@@ -62,7 +62,7 @@
     {
       "label": "make: run",
       "type": "process",
-      "command": "C:\\Program Files (x86)\\x86_64-16.2.0-release-posix-seh-ucrt-rt_v14-rev1 (1)\\mingw64\\bin\\mingw32-make.exe",
+      "command": "mingw32-make",
       "args": [
         "run"
       ],
@@ -89,7 +89,7 @@
     {
       "label": "make: clean",
       "type": "process",
-      "command": "C:\\Program Files (x86)\\x86_64-16.2.0-release-posix-seh-ucrt-rt_v14-rev1 (1)\\mingw64\\bin\\mingw32-make.exe",
+      "command": "mingw32-make",
       "args": [
         "clean"
       ],

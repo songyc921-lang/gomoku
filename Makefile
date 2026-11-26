@@ -21,7 +21,9 @@
 # The sub-directory structure is kept inside build/, so two different folders
 # may both contain e.g. board.c without clobbering each other.
 
-CC      ?= gcc
+# ":=" not "?=": GNU Make already defines CC=cc by default, so "?=" would keep
+# "cc" instead of "gcc". A command-line CC=... still overrides this.
+CC      := gcc
 CFLAGS  ?= -std=c17 -Wall -Wextra -g -O0
 LDLIBS  ?= -lm
 BUILD   := build

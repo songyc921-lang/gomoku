@@ -1,0 +1,10 @@
+# Build output: make puts every .o/.d and the final exe under build/
+build/
+
+# Object and dependency files, in case something is built outside build/
+*.o
+*.d
+
+# Windows executables and crash dumps
+*.exe
+*.stackdump
