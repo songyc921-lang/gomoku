@@ -21,9 +21,12 @@
 # The sub-directory structure is kept inside build/, so two different folders
 # may both contain e.g. board.c without clobbering each other.
 
-# ":=" not "?=": GNU Make already defines CC=cc by default, so "?=" would keep
-# "cc" instead of "gcc". A command-line CC=... still overrides this.
+# make already predefines CC as "cc", so a plain `CC ?= gcc` would never take
+# effect.  Replace only that built-in default, leaving `make CC=clang` and an
+# exported CC in charge.
+ifeq ($(origin CC),default)
 CC      := gcc
+endif
 CFLAGS  ?= -std=c17 -Wall -Wextra -g -O0
 LDLIBS  ?= -lm
 BUILD   := build
@@ -31,7 +34,11 @@ TARGET  := $(BUILD)/gomoku.exe
 
 SRCS    := $(wildcard */*.c)
 OBJS    := $(patsubst %.c,$(BUILD)/%.o,$(SRCS))
-INCS    := $(addprefix -I,$(patsubst %/,%,$(sort $(dir $(SRCS)))))
+# Every sub-directory holding a .c *or* a .h is an include directory, so a
+# header-only folder (e.g. include/) needs no change to this file.  The root
+# directory is listed first because its headers (publib.h) do not match the
+# "*/*.h" pattern.
+INCS    := -I. $(addprefix -I,$(patsubst %/,%,$(sort $(dir $(wildcard */*.c */*.h)))))
 DEPS    := $(OBJS:.o=.d)
 
 .PHONY: all obj run clean help
@@ -41,14 +48,20 @@ all: $(TARGET)
 # Compile-only check: useful while main() does not exist yet.
 obj: $(OBJS)
 
+# Fail with a readable message when there is nothing to build, but still let
+# `make clean` / `make help` run in an empty or half-deleted tree.
 ifeq ($(strip $(SRCS)),)
+ifneq ($(filter-out clean help,$(or $(MAKECMDGOALS),all)),)
 $(error No *.c files found in any sub-directory)
+endif
 endif
 
 # Create the object directory first (no trailing backslash: cmd.exe would
 # treat it as an escaped quote), then compile and emit a .d dependency file.
+# The leading `-` plus `2>NUL` makes two objects of the same folder safe under
+# `make -j`: losing that mkdir race is not an error.
 $(BUILD)/%.o: %.c
-	@if not exist "$(subst /,\,$(@D))" mkdir "$(subst /,\,$(@D))" >NUL
+	@-if not exist "$(subst /,\,$(@D))" mkdir "$(subst /,\,$(@D))" 2>NUL
 	$(CC) $(CFLAGS) $(INCS) -MMD -MP -c $< -o $@
 
 $(TARGET): $(OBJS)
@@ -63,5 +76,9 @@ clean:
 
 help:
 	@echo Targets: all (default), obj, run, clean, help
+
+# Never leave a half-written .o or .exe behind that a later build would treat
+# as up to date.
+.DELETE_ON_ERROR:
 
 -include $(DEPS)

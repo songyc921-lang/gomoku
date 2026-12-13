@@ -3,6 +3,17 @@
   "configurations": [
     {
       "name": "make: debug gomoku",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/gomoku.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "terminal": "integrated",
+      "stopOnEntry": false,
+      "preLaunchTask": "make: build all"
+    },
+    {
+      "name": "make: debug gomoku (gdb / 仅英文路径)",
       "type": "cppdbg",
       "request": "launch",
       "program": "${workspaceFolder}/build/gomoku.exe",
