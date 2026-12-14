@@ -2,12 +2,12 @@
 
 
 //此函数由张益宁编写
-int board[SIZE][SIZE];      //棋盘
+
 
 
 void board_init(int board[SIZE][SIZE])
 {
-    memset(board,EMPTY,sizeof(board));
+    memset(board,EMPTY,sizeof(int [SIZE][SIZE]));
     int i,t;
     for(i = 0;i < SIZE;i++)
     {
@@ -22,10 +22,17 @@ void board_place(int board[SIZE][SIZE], int x, int y, int color)
 {
     if(color == BLACK)
     {
-        board[x][y] == BLACK;
+        board[x][y] = BLACK;
     }
     else if(color == WHITE)
     {
-        board[x][y] == WHITE;
+        board[x][y] = WHITE;
     }
 }
+
+int board_check(int board[SIZE][SIZE],int x,int y){
+    if(board[x][y]==EMPTY)
+        return 1;
+    else return 0;
+} 
+

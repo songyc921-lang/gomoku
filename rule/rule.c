@@ -1,5 +1,5 @@
-#define SIZE 9
-#define WIN_COUNT 5
+#include "rule.h"
+
 
 //本函数由李明杰编写
 /*

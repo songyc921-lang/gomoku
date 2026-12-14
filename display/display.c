@@ -17,6 +17,7 @@ void display_board(int board[SIZE][SIZE]){
 
             printf("%c ",c);
         }
+        printf("\n");
     }
 }
 
