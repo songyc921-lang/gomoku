@@ -61,3 +61,5 @@ int main(void){
    if(i==1) goto initialize;
    return 0;
 }
+
+//test
