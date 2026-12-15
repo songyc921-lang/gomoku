@@ -5,7 +5,16 @@ void display_board(int board[SIZE][SIZE]){
     int max = SIZE;
     int row,col;
 
+    for(int i=0;i<SIZE;i++){
+        if(i==0)
+            printf("  ");
+        printf("%d ",i);
+    }
+    printf("\n");
+
     for(row=0;row<max;row++){
+        printf("%d ",row);
+
         for(col=0;col<max;col++){
             char c;
             if(board[row][col]==EMPTY)
@@ -17,7 +26,14 @@ void display_board(int board[SIZE][SIZE]){
 
             printf("%c ",c);
         }
+        printf("%d",row);
         printf("\n");
     }
+    for(int i=0;i<SIZE;i++){
+        if(i==0)
+            printf("  ");
+        printf("%d ",i);
+    }
+    printf("\n");
 }
 
