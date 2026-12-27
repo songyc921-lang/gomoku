@@ -2,6 +2,15 @@
 #define PUBLIB
 
 #include <stdio.h>
+#include <stdlib.h>
+
+typedef struct PointerToNode {
+    int x, y, num;
+    struct PointerToNode *next;
+} Node,*List;
+
+
+
 
 #define SIZE 9
 #define EMPTY 0
