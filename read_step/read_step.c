@@ -24,7 +24,7 @@ head是表头节点（哨兵节点）的地址；(head is the address of "biao t
 #include "read_step.h"
 
 
-
+//本函数由李明杰编写
 int read_step(int step,int x1,int y1,List Head)
 
 {

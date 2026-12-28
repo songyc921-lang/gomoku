@@ -3,7 +3,7 @@
 
 
 
-
+//本函数由张益宁编写，宋乐诚修改
 int set_step(int step)
 {   extern int board[SIZE][SIZE];
     extern List head;
