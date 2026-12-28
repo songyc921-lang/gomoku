@@ -38,12 +38,12 @@ void player_input(int *x, int *y)   //这里的x，y必须是整型指针，因�
 
 void switch_turn(int *current)  //current指的是目前轮到了谁
 {
-    if (*current == BLACK)
+    if (*current == STONE_BLACK)
     {
-        *current = WHITE;
+        *current = STONE_WHITE;
     }
-    else if (*current == WHITE)
+    else if (*current == STONE_WHITE)
     {
-        *current = BLACK;
+        *current = STONE_BLACK;
     }
 }

@@ -20,13 +20,13 @@ void board_init(int board[SIZE][SIZE])
 }
 void board_place(int board[SIZE][SIZE], int x, int y, int color)
 {
-    if(color == BLACK)
+    if(color == STONE_BLACK)
     {
-        board[x][y] = BLACK;
+        board[x][y] = STONE_BLACK;
     }
-    else if(color == WHITE)
+    else if(color == STONE_WHITE)
     {
-        board[x][y] = WHITE;
+        board[x][y] = STONE_WHITE;
     }
 }
 
@@ -35,4 +35,3 @@ int board_check(int board[SIZE][SIZE],int x,int y){
         return 1;
     else return 0;
 } 
-

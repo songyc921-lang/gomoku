@@ -14,7 +14,7 @@
         "${workspaceFolder}/set_step"
       ],
       "defines": [],
-      "compilerPath": "C:\\Program Files (x86)\\x86_64-16.2.0-release-posix-seh-ucrt-rt_v14-rev1 (1)\\mingw64\\bin\\gcc.exe",
+      "compilerPath": "C:\\Program Files (x86)\\x86_64-16.2.0-release-posix-seh-ucrt-rt_v14-rev1 (1)\\mingw64\\bin\\g++.exe",
       "cStandard": "c17",
       "cppStandard": "c++17",
       "intelliSenseMode": "windows-gcc-x64"

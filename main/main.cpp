@@ -8,7 +8,7 @@
 int board[SIZE][SIZE];
 List head;
 int main(void){
-    
+
     int current, x = 0, y = 0, i,step = 1;
     head = (List)malloc(sizeof(Node));
         head->x = SIZE+1;
@@ -17,7 +17,7 @@ int main(void){
         head->next = NULL;
 
     initialize:
-    current = BLACK;
+    current = STONE_BLACK;
     board_init(board);
     printf("welcome to gomoku,press any key(except EOF)+enter to start game\nAnd you can enter '-1' TWICE to reverse to the particular round\n");
 
@@ -30,7 +30,7 @@ int main(void){
         start:
         display_board(board);
         printf("Current round:%d\n",step);
-        if(current == BLACK)
+        if(current == STONE_BLACK)
             printf("Black's turn to move\n");
         else printf("White's turn to move\n");
 
@@ -42,7 +42,7 @@ int main(void){
                 if(step==1)
                     printf("You cannot reverse!");
                 else{
-                //实现回溯功能
+                //实现悔棋功能
                 reverse:
                     printf("Using reverse function, input the round you wanna reverse to.\nPresent round:%d\n",step);
                     int r;  scanf("%d",&r);
@@ -73,7 +73,7 @@ int main(void){
             switch_turn(&current);
         }
         else {
-            if(current == BLACK){
+            if(current == STONE_BLACK){
                 printf("Black wins!\n");
                 break;
             }

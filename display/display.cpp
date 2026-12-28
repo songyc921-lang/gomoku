@@ -19,9 +19,9 @@ void display_board(int board[SIZE][SIZE]){
             char c;
             if(board[row][col]==EMPTY)
                 c = ' ';
-            else if(board[row][col]==BLACK)
+            else if(board[row][col]==STONE_BLACK)
                 c = 'X';
-            else if(board[row][col]==WHITE)
+            else if(board[row][col]==STONE_WHITE)
                 c = 'O';
 
             printf("%c ",c);
@@ -36,4 +36,3 @@ void display_board(int board[SIZE][SIZE]){
     }
     printf("\n");
 }
-

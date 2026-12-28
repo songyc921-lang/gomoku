@@ -30,7 +30,7 @@
         "panel": "shared",
         "clear": true
       },
-      "detail": "一次编译所有子目录中的 .c 并链接成 build\\gomoku.exe（-k 有错误也继续编完其它文件）。"
+      "detail": "一次编译所有子目录中的 .cpp 并链接成 build\\gomoku.exe（-k 有错误也继续编完其它文件）。"
     },
     {
       "label": "make: compile only",

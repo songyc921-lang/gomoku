@@ -3,6 +3,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <easyx.h>
 
 typedef struct PointerToNode {
     int x, y, num;
@@ -14,8 +15,8 @@ typedef struct PointerToNode {
 
 #define SIZE 9
 #define EMPTY 0
-#define BLACK 1
-#define WHITE 2
+#define STONE_BLACK 1
+#define STONE_WHITE 2
 
 #endif
 

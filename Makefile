@@ -1,6 +1,7 @@
-# Build the gomoku program: every *.c in a one-level sub-directory is compiled
+# Build the gomoku program: every *.cpp in a one-level sub-directory is compiled
 # into build/<dir>/<name>.o and linked into the single executable
-# build/gomoku.exe.  Tested with GNU Make 4.4.1 and GCC 16.2.0 on Windows.
+# build/gomoku.exe.  Tested with GNU Make 4.4.1, g++ 16.2.0 and EasyX 26.10.25
+# on Windows.  EasyX is a C++ library, so the sources are compiled as C++17.
 #
 #   make                 build build/gomoku.exe
 #   make obj             compile every source file, skip linking
@@ -8,7 +9,7 @@
 #   make clean           delete the build/ folder
 #   make help            list the targets
 #   make -j              build in parallel
-#   make CFLAGS="-std=c17 -O2 -Wall"   override flags for one run
+#   make CXXFLAGS="-std=c++17 -O2 -Wall"   override flags for one run
 #
 # ASCII only on purpose: GNU Make on Windows keeps file names in UTF-8 but
 # reads this file as ANSI, so non-ASCII paths are discovered with $(wildcard)
@@ -16,29 +17,27 @@
 # is plain ASCII, which is also what makes -MMD/-MP dependency files safe.
 #
 # Layout this Makefile expects:
-#   */<name>.c     one level of sub-directories only (board, display, main, ...)
+#   */<name>.cpp   one level of sub-directories only (board, display, main, ...)
 #   */<name>.h     headers next to the sources, found via the -I flags below
 # The sub-directory structure is kept inside build/, so two different folders
-# may both contain e.g. board.c without clobbering each other.
+# may both contain e.g. board.cpp without clobbering each other.
 
-# make already predefines CC as "cc", so a plain `CC ?= gcc` would never take
-# effect.  Replace only that built-in default, leaving `make CC=clang` and an
-# exported CC in charge.
-ifeq ($(origin CC),default)
-CC      := gcc
-endif
-CFLAGS  ?= -std=c17 -Wall -Wextra -g -O0
-LDLIBS  ?= -lm
+# CXX is pre-defined as g++ by make.  Keep command-line and exported overrides.
+CXX     ?= g++
+CXXFLAGS ?= -std=c++17 -Wall -Wextra -g -O0
+# MBCS EasyX matches the existing char-based program; keep it as a console app
+# so that the current stdin/stdout controls and prompts remain available.
+LDLIBS  ?= -leasyx -lgdi32 -lole32 -lwinmm -lm
 BUILD   := build
 TARGET  := $(BUILD)/gomoku.exe
 
-SRCS    := $(wildcard */*.c)
-OBJS    := $(patsubst %.c,$(BUILD)/%.o,$(SRCS))
-# Every sub-directory holding a .c *or* a .h is an include directory, so a
+SRCS    := $(wildcard */*.cpp)
+OBJS    := $(patsubst %.cpp,$(BUILD)/%.o,$(SRCS))
+# Every sub-directory holding a .cpp *or* a .h is an include directory, so a
 # header-only folder (e.g. include/) needs no change to this file.  The root
 # directory is listed first because its headers (publib.h) do not match the
 # "*/*.h" pattern.
-INCS    := -I. $(addprefix -I,$(patsubst %/,%,$(sort $(dir $(wildcard */*.c */*.h)))))
+INCS    := -I. $(addprefix -I,$(patsubst %/,%,$(sort $(dir $(wildcard */*.cpp */*.h)))))
 DEPS    := $(OBJS:.o=.d)
 
 .PHONY: all obj run clean help
@@ -52,7 +51,7 @@ obj: $(OBJS)
 # `make clean` / `make help` run in an empty or half-deleted tree.
 ifeq ($(strip $(SRCS)),)
 ifneq ($(filter-out clean help,$(or $(MAKECMDGOALS),all)),)
-$(error No *.c files found in any sub-directory)
+$(error No *.cpp files found in any sub-directory)
 endif
 endif
 
@@ -60,12 +59,12 @@ endif
 # treat it as an escaped quote), then compile and emit a .d dependency file.
 # The leading `-` plus `2>NUL` makes two objects of the same folder safe under
 # `make -j`: losing that mkdir race is not an error.
-$(BUILD)/%.o: %.c
+$(BUILD)/%.o: %.cpp
 	@-if not exist "$(subst /,\,$(@D))" mkdir "$(subst /,\,$(@D))" 2>NUL
-	$(CC) $(CFLAGS) $(INCS) -MMD -MP -c $< -o $@
+	$(CXX) $(CXXFLAGS) $(INCS) -MMD -MP -c $< -o $@
 
 $(TARGET): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $@ $(LDLIBS)
+	$(CXX) $(CXXFLAGS) $(OBJS) -o $@ $(LDFLAGS) $(LDLIBS)
 
 run: $(TARGET)
 	@$(subst /,\,$(TARGET)) $(ARGS)
