@@ -44,7 +44,7 @@ int main(void){
                 else{
                 //实现悔棋功能
                 reverse:
-                    printf("Using reverse function, input the round you wanna reverse to.\nPresent round:%d\n",step);
+                    printf("Using reverse function, input the round you wanna reverse to.\nCurrent round:%d\n",step);
                     int r;  scanf("%d",&r);
                     if(r<=0 || r>step){
                         printf("Invalid input,please try again!");

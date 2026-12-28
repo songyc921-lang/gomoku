@@ -3,7 +3,7 @@
 
 
 
-
+//本函数由张益宁编写，宋乐诚改写
 int set_step(int step)
 {   extern int board[SIZE][SIZE];
     extern List head;
@@ -14,7 +14,7 @@ int set_step(int step)
 
     while (p != NULL)
     {
-        if(p->num>step)
+        if(p->num>=step)
             first_removed = p;
 
         else {
